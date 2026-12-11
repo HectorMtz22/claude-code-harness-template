@@ -25,7 +25,7 @@ can drive a change end-to-end without improvising the process. A planning pair
 | [`.claude/commands/task-implement.md`](.claude/commands/task-implement.md) | `/task-implement` — worktree → TDD → verify → review → PR. |
 | [`.claude/commands/task-run.md`](.claude/commands/task-run.md) | `/task-run` — read the backlog, order it (relations + file-overlap), drive `/task-implement` batch by batch. |
 | [`.claude/commands/harness-setup.md`](.claude/commands/harness-setup.md) | `/harness-setup` — choose tracker, write `.claude/tracker.md` (offline). |
-| [`.claude/commands/harness-bootstrap.md`](.claude/commands/harness-bootstrap.md) | `/harness-bootstrap` — create project, states, labels, and weekly cycles in the live tracker (idempotent). |
+| [`.claude/commands/harness-bootstrap.md`](.claude/commands/harness-bootstrap.md) | `/harness-bootstrap` — create the Obsidian Kanban folder and board, or the project, states, labels, and weekly cycles in an MCP tracker (idempotent). |
 | [`.claude/commands/harness-sync.md`](.claude/commands/harness-sync.md) | `/harness-sync` — pull harness updates in, or push local harness changes back as a PR. |
 | [`.claude/commands/harness-release.md`](.claude/commands/harness-release.md) | `/harness-release` — cut a version (template repo only). |
 | [`bin/harness`](bin/harness) | Tested bash helper behind `/harness-release` + `/harness-sync` (semver, manifest, region splice, lock). |
@@ -48,15 +48,15 @@ brainstorm ─▶ spec ─▶ issue(s) ─▶ worktree ─▶ TDD ─▶ verify 
   durable record is the code, the tracked issue, and the PR — never the scratch spec.
 - **Implementation always happens in a worktree** under `.worktrees/`
   (gitignored), never in the main checkout.
-- **Issues live in your tracker** (Plane, Linear, GitHub Issues, …), not in local files.
+- **Issues live in your tracker** (by default an Obsidian Kanban board of Markdown notes outside the repo; or Plane, Linear, GitHub Issues, …), not in the repo.
 
 ## Use it
 
 1. Click **Use this template** on GitHub (or copy these files into your repo).
-2. Run `/harness-setup` (choose tracker, default Plane) — writes `.claude/tracker.md`.
-3. Run `/harness-bootstrap` to create the project, states, labels, and 8 weekly cycles in your tracker.
-4. Make sure Claude Code has the `superpowers` plugin and, optionally, an MCP
-   server for your issue tracker.
+2. Run `/harness-setup` (choose tracker, default Obsidian Kanban) — writes `.claude/tracker.md`.
+3. Run `/harness-bootstrap` to create the issues folder and board (or, for an MCP tracker, the project, states, labels, and 8 weekly cycles).
+4. Make sure Claude Code has the `superpowers` plugin and, for an MCP tracker,
+   its MCP server. Obsidian Kanban needs no server — just the vault folder.
 5. Run `/task-init <idea>` to start a task, then `/task-implement <ISSUE-ID>`.
    For a bigger effort, `/issues-init <epic>` files a whole linked backlog and
    `/task-run` builds it in dependency order.
