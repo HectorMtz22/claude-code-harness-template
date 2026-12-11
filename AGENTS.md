@@ -1,8 +1,9 @@
 # Agent workflow for this repo
 
 This file captures how feature work is done in this repo by automated coding
-agents (Claude Code with the `superpowers` plugin and an MCP server for your
-issue tracker). It's a recipe, not a rule. Tracker coordinates live in
+agents (Claude Code with the `superpowers` plugin and an issue tracker: by
+default an Obsidian Kanban board of Markdown notes, or an MCP-connected tracker
+such as Plane). It's a recipe, not a rule. Tracker coordinates live in
 `.claude/tracker.md` — run `/harness-setup` to create it. **Always use
 superpowers** — invoke the named skill at each stage. See [`HARNESS.md`](HARNESS.md)
 for the full TDD detail.
@@ -55,14 +56,22 @@ git worktree add -b <type>/<scope>-<topic> .worktrees/<topic> <default-branch>
 
 ## Issue tracking
 
-Issues live in the tracker (configured in `.claude/tracker.md`), not in local files. Project `project_code`.
-`/task-init` files them; `/task-implement` reads and advances them.
+Issues live in the tracker configured in `.claude/tracker.md` — not in the
+repo. Project `project_code`. `/task-init` files them; `/task-implement` reads
+and advances them.
 
+- **Obsidian Kanban** (default): one `<project_code>-<n>-<slug>.md` note per
+  issue plus a Kanban board file, in a folder outside the repo (typically a
+  Syncthing-synced vault). The lane a card sits in is the issue's state. Only
+  the parent agent edits the board.
+- **MCP trackers** (Plane, Linear, GitHub Issues): reached through the server's
+  tools; states and labels are resolved by name at runtime.
 - **States:** `Todo` → `In Progress` → `In Review` (PR open) → `Done` (merged)
-  (resolve ids at runtime; create any your tracker lacks — e.g. Plane ships
-  without `In Review`).
+  (on an MCP tracker, create any it lacks — e.g. Plane ships without
+  `In Review`).
 - **Labels:** one **project** label plus one **type** label (`feat`, `fix`,
-  `refactor`, `test`, `docs`, `chore`) per issue.
+  `refactor`, `test`, `docs`, `chore`) per issue (frontmatter + card `#tags` on
+  Obsidian Kanban).
 - One issue ≈ one PR-sized chunk; independent issues enable parallel agents.
 - The issue description carries the problem/approach/code-map/test-list and a
   pointer to the local spec filename.
@@ -138,6 +147,6 @@ tests/test.sh                            # bin/harness test suite
 VERSION  CHANGELOG.md                    # harness semver + changelog
 docs/
   superpowers/                           # gitignored
-    specs/YYYY-MM-DD-<topic>-design.md   # design docs (issues live in the tracker, not on disk)
+    specs/YYYY-MM-DD-<topic>-design.md   # design docs (issues live in the tracker, not the repo)
 <project>/                               # actual project
 ```
