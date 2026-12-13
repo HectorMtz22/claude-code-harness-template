@@ -85,7 +85,8 @@ backlog, auto-ordered → PRs). Key rules:
 - **Issues live in the tracker** (configured in `.claude/tracker.md` — run `/harness-setup` to create it) — project
   `project_code`. Each issue gets a project label and a type label
   (`feat`/`fix`/`refactor`/`test`/`docs`/`chore`); states go
-  `Todo → In Progress → In Review (PR open) → Done (merged)`. Not in local files.
+  `Todo → In Progress → In Review (PR open) → Done (merged)`. Not in the repo:
+  by default an Obsidian Kanban board of notes in a folder outside it.
 - **Always use worktrees** under `.worktrees/` (gitignored) for implementation;
   never work in the main checkout. Multiple issues run as parallel agents, one
   worktree each.

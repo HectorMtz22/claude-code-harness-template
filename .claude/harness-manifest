@@ -19,6 +19,7 @@ sync    .claude/commands/issues-init.md
 sync    .claude/commands/task-implement.md
 sync    .claude/commands/task-init.md
 sync    .claude/commands/task-run.md
+sync    .claude/tracker-format.md
 sync    HARNESS.md
 sync    AGENTS.md
 sync    .claude/harness-manifest
