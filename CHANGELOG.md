@@ -15,9 +15,9 @@ rolls the **Unreleased** section below into a dated version heading and tags
 - **Obsidian Kanban tracker** (`tracker: obsidian-kanban`), now the default in
   `/harness-setup`. Issues are `<project_code>-<n>-<slug>.md` notes plus a
   Kanban board file in a folder outside the repo (typically a Syncthing-synced
-  vault); the lane a card sits in is the issue's state. `.claude/tracker.md`
-  documents the note, board, and "Done ← merged" formats, and the commands follow
-  them literally. `/harness-bootstrap` creates the folder and board.
+  vault); the lane a card sits in is the issue's state. `.claude/tracker-format.md`
+  (a synced file) documents the note, board, and "Done ← merged" formats, and the
+  commands follow them literally. `/harness-bootstrap` creates the folder and board.
   `/task-implement` and `/task-run` start by moving merged PRs' cards to Done.
 
 ### Changed
@@ -28,9 +28,6 @@ rolls the **Unreleased** section below into a dated version heading and tags
 - The committed `.claude/tracker.md` example is now an Obsidian Kanban config.
   Consumers keep their own copy (it's `ignore`-tier), so existing Plane setups
   are unaffected by a sync.
-
-### Changed
-
 - `sync pull` no longer clobbers harness files a consumer has customized: each
   `sync`-tier file is diffed against the locked baseline commit and **kept** when
   it was modified locally (only untouched files are overwritten). `sync plan`

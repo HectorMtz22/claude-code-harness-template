@@ -31,6 +31,7 @@ can drive a change end-to-end without improvising the process. A planning pair
 | [`bin/harness`](bin/harness) | Tested bash helper behind `/harness-release` + `/harness-sync` (semver, manifest, region splice, lock). |
 | [`.claude/harness-manifest`](.claude/harness-manifest) | Classifies every path into a sync tier: `sync` / `region` / `ignore`. |
 | [`.claude/tracker.md`](.claude/tracker.md) | Tracker config (single source of truth). Written by `/harness-setup`. |
+| [`.claude/tracker-format.md`](.claude/tracker-format.md) | Obsidian Kanban note and board formats (synced with the harness). |
 | [`.gitignore`](.gitignore) | Ignores the local-only spec workspace and agent worktrees. |
 
 ## The loop

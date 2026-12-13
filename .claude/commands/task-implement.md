@@ -19,7 +19,7 @@ tell the user to run `/harness-setup` first. Its `tracker:` value decides how
 every tracker step below is carried out:
 
 - **`obsidian-kanban`** (the default): plain Markdown files, no MCP server.
-  Follow the file's *Issue notes*, *The board*, and *Done ← merged* sections
+  Follow `.claude/tracker-format.md` (*Issue notes*, *The board*, *Done ← merged*)
   exactly. The tracker steps map to:
   - _find / list issues_: open the `<project_code>-<n>-*.md` notes in
     `project_id`; "issues in state X" = the cards in the board's X lane.
@@ -43,7 +43,7 @@ every tracker step below is carried out:
 
 ## Steps
 
-0. **Sync merged PRs** (`obsidian-kanban` only). Per `.claude/tracker.md`
+0. **Sync merged PRs** (`obsidian-kanban` only). Per `.claude/tracker-format.md`
    ("Done ← merged"), move every **In Review** card whose PR has merged to
    **Done**.
 
@@ -54,7 +54,7 @@ every tracker step below is carried out:
    - For each issue read the description and open the linked local spec under
      `docs/superpowers/` — that's the contract.
 
-2. **Move each issue to In Progress** (`state` = the In Progress id).
+2. **Move each issue to In Progress** (MCP: `state` = the In Progress id; `obsidian-kanban`: move the card to the **In Progress** lane).
 
 3. **One worktree per issue.** Use `superpowers:using-git-worktrees`. Branch
    name = `<type>/<scope>-<topic>` from the issue's type + project labels, e.g.
