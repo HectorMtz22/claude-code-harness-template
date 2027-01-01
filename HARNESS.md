@@ -197,7 +197,7 @@ For work that splits cleanly, `/task-implement` runs issues concurrently:
 2. Create N worktrees (one per issue) via `superpowers:using-git-worktrees`.
 3. Dispatch one subagent per worktree in a **single message** so they run
    concurrently (`superpowers:dispatching-parallel-agents` +
-   `subagent-driven-development`). Each agent gets: its issue + spec, its
+   `superpowers:subagent-driven-development`). Each agent gets: its issue + spec, its
    worktree path, a "don't touch the main checkout or other worktrees"
    instruction, the code map, and a "report back briefly" instruction.
 4. The parent verifies each diff + test run, then reviews and PRs them

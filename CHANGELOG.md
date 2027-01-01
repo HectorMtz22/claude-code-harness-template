@@ -22,6 +22,10 @@ rolls the **Unreleased** section below into a dated version heading and tags
 
 ### Changed
 
+- The Obsidian Kanban step mapping that was repeated in `/task-init`,
+  `/issues-init`, `/task-implement`, and `/task-run` now lives once in
+  `.claude/tracker-format.md` (*Tracker steps*).
+- Every superpowers skill is named with its `superpowers:` prefix.
 - `/task-init`, `/issues-init`, `/task-implement`, `/task-run`: the tracker
   section branches on `tracker:` (Obsidian Kanban vs. MCP trackers); the steps
   are tracker-neutral. Plane, Linear, and GitHub Issues work as before.
