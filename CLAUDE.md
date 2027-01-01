@@ -77,9 +77,9 @@ four commands — a planning pair, **`/task-init`** (one task → issue(s)) and
 backlog, auto-ordered → PRs). Key rules:
 
 - **Always use superpowers.** Invoke the named skill at each stage
-  (`brainstorming`, `using-git-worktrees`, `test-driven-development`,
-  `dispatching-parallel-agents`, `verification-before-completion`,
-  `requesting-code-review`). **Report findings, don't auto-fix.**
+  (`superpowers:brainstorming`, `superpowers:using-git-worktrees`, `superpowers:test-driven-development`,
+  `superpowers:dispatching-parallel-agents`, `superpowers:verification-before-completion`,
+  `superpowers:requesting-code-review`). **Report findings, don't auto-fix.**
 - **Specs and plans are local-only** under `docs/superpowers/` (gitignored).
   **Never commit them.** The committed record is the code + PR.
 - **Issues live in the tracker** (configured in `.claude/tracker.md` — run `/harness-setup` to create it) — project

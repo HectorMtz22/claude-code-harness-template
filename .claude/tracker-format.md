@@ -1,6 +1,6 @@
 # Obsidian Kanban tracker format
 
-Harness-owned (synced): the note, board, and merge-sync formats for
+Harness-owned (synced): the tracker steps and the note, board, and merge-sync formats for
 `tracker: obsidian-kanban` in `.claude/tracker.md`. The commands follow them literally.
 `PROJ` stands for the configured `project_code`; the folder is `project_id`.
 They don't apply to MCP trackers (`plane`, `linear`, `github`).
@@ -9,6 +9,24 @@ Issues are plain Markdown in an [Obsidian Kanban](https://github.com/mgmeyers/ob
 board, typically synced between machines with Syncthing. Every worktree reaches
 the folder by the same absolute path, so state changes are visible to all agents
 at once.
+
+## Tracker steps
+
+How the tracker steps in `/task-init`, `/issues-init`, `/task-implement`, and
+`/task-run` map to the files described below:
+
+- _Find / list issues_: open the `<project_code>-<n>-*.md` notes in
+  `project_id`; "issues in state X" = the cards in the board's X lane.
+- _Create an issue_: write a note (next id = highest existing + 1, or
+  `id_start`); project and type labels go in its `project` / `type`
+  frontmatter; then add its card at the bottom of the **Todo** lane.
+- _Move an issue to a state_: move its card to that lane.
+- _Link dependencies_: `blocked_by: [...]` in the dependent note.
+- _Group under an epic_: a `type: epic` note linking its children (no card);
+  each child sets `epic:`.
+- _Record the branch / PR_: the note's `branch:` / `pr:`.
+- If the issues folder or board is missing (e.g. not synced to this machine
+  yet), offer to run `/harness-bootstrap`.
 
 ## Issue notes
 

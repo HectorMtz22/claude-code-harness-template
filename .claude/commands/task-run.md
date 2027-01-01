@@ -20,20 +20,8 @@ tell the user to run `/harness-setup` first. Its `tracker:` value decides how
 every tracker step below is carried out:
 
 - **`obsidian-kanban`** (the default): plain Markdown files, no MCP server.
-  Follow `.claude/tracker-format.md` (*Issue notes*, *The board*, *Done ← merged*)
-  exactly. The tracker steps map to:
-  - _find / list issues_: open the `<project_code>-<n>-*.md` notes in
-    `project_id`; "issues in state X" = the cards in the board's X lane.
-  - _create an issue_: write a note (next id = highest existing + 1, or
-    `id_start`); project and type labels go in its `project` / `type`
-    frontmatter; then add its card at the bottom of the **Todo** lane.
-  - _move an issue to a state_: move its card to that lane.
-  - _link dependencies_: `blocked_by: [...]` in the dependent note.
-    _Group under an epic_: a `type: epic` note linking its children (no card);
-    each child sets `epic:`.
-  - _record the branch / PR_: the note's `branch:` / `pr:`.
-  - If the issues folder or board is missing (e.g. not synced to this machine
-    yet), offer to run `/harness-bootstrap`.
+  Read `.claude/tracker-format.md` first and follow it exactly; its *Tracker
+  steps* section says how to carry out each step below.
 - **MCP trackers** (`plane`, `linear`, `github`, …): use the tools under
   `mcp_prefix`, with project = `project_code` (pass `project_id` to tools that
   need it).
@@ -76,7 +64,7 @@ every tracker step below is carried out:
      (`superpowers:using-git-worktrees`, `<type>/<scope>-<topic>` under
      `.worktrees/`).
    - Dispatch the batch's implementation agents in a **single message**
-     (`superpowers:dispatching-parallel-agents` + `subagent-driven-development`),
+     (`superpowers:dispatching-parallel-agents` + `superpowers:subagent-driven-development`),
      each following TDD (red → green → refactor, full suite). Give each its issue +
      spec, worktree path, code map, and "don't touch the main checkout or sibling
      worktrees".
